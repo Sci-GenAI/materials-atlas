@@ -1,0 +1,197 @@
+---
+import "../styles/atlas.css";
+import catalog from "../../public/data/catalog.json";
+
+const base = import.meta.env.BASE_URL;
+const updated = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+  .format(new Date(catalog.asOf));
+const siteRepository = "https://github.com/Sci-GenAI/materials-atlas";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101414" />
+    <meta name="description" content="Explore AI for materials science, from property prediction and simulation to generative design and autonomous experiments. Browse the research map, papers, or showcase." />
+    <meta property="og:title" content="Materials Discovery Atlas · SciGenAI" />
+    <meta property="og:description" content="An interactive map and paper library for AI in materials science." />
+    <link rel="icon" type="image/svg+xml" href={`${base}atlas-mark.svg`} />
+    <title>Materials Discovery Atlas · SciGenAI</title>
+  </head>
+  <body data-catalog={`${base}data/catalog.json`}>
+    <a href="#atlas" class="skip-link">Skip to the research map</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={base} aria-label="SciGenAI Materials Discovery Atlas home">
+          <img src={`${base}atlas-mark.svg`} alt="" width="36" height="36" />
+          <span>SciGenAI<span class="brand-subtitle">Materials Atlas</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#atlas">Atlas</a>
+          <a href="#latest">Latest</a>
+          <a href={siteRepository} class="nav-github">GitHub</a>
+        </nav>
+        <button class="button button-outline header-play" type="button" data-play>
+          <span class="play-icon" aria-hidden="true"></span><span>Play Showcase</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="page-title" class="hero">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> AI FOR MATERIALS</p>
+            <h1 id="page-title">Materials<br />Discovery <em>Atlas</em></h1>
+            <p class="hero-description">Follow the questions shaping AI for materials, from predicting properties and simulating atoms to discovering what to make next.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#atlas">Explore the atlas</a>
+              <a class="button button-quiet" href="#latest">Browse papers</a>
+            </div>
+          </div>
+          <figure class="specimen">
+            <canvas id="hero-canvas" aria-label="Interactive illustration of an ideal cubic strontium titanate perovskite cell" role="img"></canvas>
+            <figcaption class="specimen-caption">
+              <div><span class="micro-label">IDEAL CUBIC CELL</span><strong>SrTiO<sub>3</sub></strong></div>
+              <div class="specimen-legend" aria-label="Atom legend">
+                <span><i class="sr"></i>Sr</span><span><i class="ti"></i>Ti</span><span><i class="o"></i>O</span>
+              </div>
+            </figcaption>
+            <button id="spin" class="spin-button" type="button" aria-label="Pause crystal rotation"><span aria-hidden="true">Ⅱ</span></button>
+          </figure>
+        </div>
+      </section>
+
+      <div class="shell stat-strip" aria-label="Catalog coverage">
+        <div><strong>{catalog.papers.length}</strong><span>indexed works</span></div>
+        <div><strong id="recent-total">—</strong><span>in the last 90 days</span></div>
+        <div><strong>{catalog.materials.length}</strong><span>material families</span></div>
+        <div class="stat-date"><span>Catalog through</span><strong>{updated}</strong></div>
+      </div>
+
+      <section id="atlas" class="shell section atlas-section" aria-labelledby="atlas-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span></span> RESEARCH ATLAS</p>
+            <h2 id="atlas-title">What are we trying to solve?</h2>
+            <p>Explore research questions across material families.</p>
+          </div>
+          <div class="segment" aria-label="Research map time period">
+            <button type="button" data-window="30" aria-pressed="false">30 days</button>
+            <button type="button" data-window="90" aria-pressed="true">90 days</button>
+            <button type="button" data-window="all" aria-pressed="false">All time</button>
+          </div>
+        </div>
+        <div class="atlas-layout">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <h3>Materials × questions</h3>
+              <span class="heat-legend"><span>Works</span><i></i><i></i><i></i><i></i><span>More</span></span>
+            </div>
+            <div class="map-scroll" tabindex="0" role="region" aria-label="Scrollable research matrix">
+              <table class="matrix" id="matrix">
+                <caption class="sr-only">Works by material family and research question</caption>
+                <thead><tr><th scope="col">Material family</th>{catalog.questions.map((topic) => <th scope="col" title={topic.label}>{topic.short}</th>)}</tr></thead>
+                <tbody id="matrix-body"></tbody>
+              </table>
+            </div>
+            <div class="map-footer"><span id="map-note">Loading research coverage…</span><a href="#methodology">How we count</a></div>
+          </div>
+          <aside class="panel signal-panel" aria-labelledby="signal-title">
+            <div class="panel-head"><h3 id="signal-title">Questions in focus</h3></div>
+            <p id="signal-subtitle" class="signal-subtitle">Share of works in the selected period.</p>
+            <div id="signals" class="signals"></div>
+            <div class="signal-selected" id="signal-selected" hidden>
+              <small>SELECTED TOPIC</small>
+              <p id="selected-label"></p>
+              <a href="#latest">View matching works</a>
+              <button type="button" id="clear-map">Clear</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="latest" class="shell section library-section" aria-labelledby="library-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span></span> PAPER LIBRARY</p>
+            <h2 id="library-title">Follow the work.</h2>
+            <p>Explore methods, surveys, datasets, benchmarks and toolkits across AI for materials.</p>
+          </div>
+          <a class="button button-outline contribute-button" href={`${siteRepository}/pulls`}>Contribute on GitHub</a>
+        </div>
+        <div class="library-controls">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+            <span class="sr-only">Search the paper library</span>
+            <input id="search" type="search" placeholder="Search papers, methods or materials" autocomplete="off" />
+          </label>
+          <label class="select-box"><span class="sr-only">Filter by material family</span><select id="material-filter"><option value="">All materials</option>{catalog.materials.map((topic) => <option value={topic.id}>{topic.label}</option>)}</select></label>
+          <label class="select-box"><span class="sr-only">Filter by research question</span><select id="question-filter"><option value="">All questions</option>{catalog.questions.map((topic) => <option value={topic.id}>{topic.label}</option>)}</select></label>
+        </div>
+        <div class="library-secondary">
+          <div class="format-filters" aria-label="Resource types">
+            <button data-format="" type="button" aria-pressed="true">All works</button>
+            {catalog.formats.map((format) => <button data-format={format} type="button" aria-pressed="false">{format}</button>)}
+          </div>
+          <div class="secondary-selects">
+            <label class="select-box"><span class="sr-only">Filter by catalog source</span><select id="origin-filter"><option value="">All sources</option>{catalog.origins.map((origin) => <option value={origin.id}>{origin.label}</option>)}</select></label>
+            <label class="select-box"><span class="sr-only">Filter by method</span><select id="method-filter"><option value="">All methods</option></select></label>
+            <label class="select-box"><span class="sr-only">Filter by publication decade</span><select id="era-filter"><option value="">All decades</option></select></label>
+            <label class="select-box"><span class="sr-only">Filter by publication period</span><select id="library-window"><option value="all">All dates</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option></select></label>
+          </div>
+        </div>
+        <div class="results-head">
+          <p id="results-status" role="status">Loading the library…</p>
+          <button id="reset-library" type="button" class="text-button" hidden>Reset filters</button>
+        </div>
+        <div id="paper-grid" class="paper-grid"></div>
+        <div class="library-pagination"><button id="load-more" class="button button-outline" type="button" hidden>Show more works</button></div>
+        <noscript><p>This atlas uses JavaScript for browsing and filtering. <a href={catalog.upstream}>Open the paper catalog on GitHub</a>.</p></noscript>
+      </section>
+
+      <section id="methodology" class="shell methodology" aria-labelledby="methods-title">
+        <div><p class="eyebrow"><span></span> DATA & COVERAGE</p><h2 id="methods-title">How to read the atlas.</h2></div>
+        <div>
+          <p>The atlas combines <a href={catalog.upstream}>MatSci Radar</a>, editor-selected work including OpenReview papers, and screened arXiv and Crossref records. Each paper shows its sources. Records without a precise day do not enter 30- or 90-day counts.</p>
+          <p>Topic labels combine title-based matching with editorial tags. Works can appear in more than one cell, and those without a matching material or topic are still searchable. The map describes this collection; coverage varies by area and era.</p>
+          <a href={`${siteRepository}#catalog-sources`}>View the catalog and selection methods</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={base}><img src={`${base}atlas-mark.svg`} alt="" width="36" height="36" /><span>SciGenAI<span class="brand-subtitle">Materials Atlas</span></span></a>
+        <div><a href="https://sci-genai.github.io/">SciGenAI home</a><a href={catalog.upstream}>Paper repository</a><a href={`${catalog.upstream}#community`}>Community</a><a href={siteRepository}>Site source</a></div>
+      </div>
+    </footer>
+
+    <dialog class="showcase" id="showcase" aria-labelledby="showcase-question">
+      <div class="showcase-inner">
+        <header class="showcase-header"><span class="eyebrow"><span></span> MATERIALS ATLAS SHOWCASE</span><button id="close-showcase" class="button button-outline" type="button">Close</button></header>
+        <div class="showcase-stage">
+          <div class="showcase-copy" aria-live="polite">
+            <p class="eyebrow" id="showcase-topic"></p>
+            <h2 id="showcase-question"></h2>
+            <p id="showcase-summary"></p>
+            <a id="showcase-paper" class="button button-primary" target="_blank" rel="noopener noreferrer">Read the paper</a>
+          </div>
+          <figure><canvas id="showcase-canvas" role="img"></canvas><figcaption id="showcase-caption"></figcaption></figure>
+        </div>
+        <div class="showcase-bottom">
+          <div class="scene-tabs" id="scene-tabs" aria-label="Showcase topics"></div>
+          <div class="showcase-controls">
+            <button type="button" class="button button-outline" id="prev-scene">Previous</button>
+            <button type="button" class="button button-outline" id="toggle-showcase">Pause</button>
+            <button type="button" class="button button-outline" id="next-scene">Next</button>
+            <button type="button" class="button button-outline" id="fullscreen">Full screen</button>
+          </div>
+          <div class="showcase-progress" aria-hidden="true"><div id="showcase-progress"></div></div>
+        </div>
+      </div>
+    </dialog>
+    <script src="../scripts/atlas.js"></script>
+  </body>
+</html>

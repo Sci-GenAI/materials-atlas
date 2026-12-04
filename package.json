@@ -1,0 +1,16 @@
+{
+  "name": "scigenai-materials-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "node scripts/sync-catalog.mjs",
+    "test": "node scripts/audit-catalog.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}
