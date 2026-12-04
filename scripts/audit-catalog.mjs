@@ -47,6 +47,9 @@ assert.deepEqual(paperLinks({ url: "https://arxiv.org/pdf/2302.14231v2", links: 
 assert.deepEqual(paperLinks({ url: "https://www.biorxiv.org/content/10.1101/test" }).map(({ label }) => label), ["bioRxiv"]);
 assert.deepEqual(paperLinks({ url: "https://doi.org/10.26434/chemrxiv.example" }).map(({ label }) => label), ["ChemRxiv"]);
 assert.deepEqual(paperLinks({ url: "https://www.researchsquare.com/article/rs-123/v1" }).map(({ label }) => label), ["Research Square"]);
+assert.deepEqual(paperLinks({ url: "https://arxiv.org/abs/2601.00001", links: [
+  { label: "Example data", type: "Code", url: "https://huggingface.co/datasets/example/test" },
+] }).map(({ label }) => label), ["arXiv", "Data"]);
 assert.deepEqual(paperLinks(catalog.papers.find(({ id }) => id === "arxiv:2302.14231")).map(({ label }) => label),
   ["Paper", "arXiv", "Code", "Project Page"]);
 console.log("Catalog OK:", catalog.papers.length, "distinct works;", catalog.asOf, "cutoff;", Object.fromEntries(origins));

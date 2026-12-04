@@ -42,12 +42,12 @@ function kind(resource, url, primary) {
   const caption = String(resource.label ?? "").toLowerCase();
   const publicationPlatform = platform(url);
   if (publicationPlatform) return publicationPlatform;
-  if (declared === "code") return "code";
-  if (declared === "models") return "models";
   if (on(url.hostname, "huggingface.co")) {
     if (url.pathname.startsWith("/datasets/")) return "data";
     if (!url.pathname.startsWith("/spaces/") && /^\/[^/]+\/[^/]+\/?$/.test(url.pathname)) return "models";
   }
+  if (declared === "code") return "code";
+  if (declared === "models") return "models";
   if (/^(?:data|dataset)$/.test(declared) || /\b(?:dataset|zenodo|figshare)\b/.test(caption) ||
       on(url.hostname, "zenodo.org") || /^\/10\.5281\/zenodo\./.test(url.pathname)) return "data";
   if (primary || declared === "paper" || /^10\.\d{4,9}\//.test(caption) || caption === "paper" ||
