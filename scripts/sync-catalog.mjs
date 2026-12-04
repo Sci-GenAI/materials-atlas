@@ -7,16 +7,25 @@ import { classifySearch, inferTypes, outOfScope } from "../src/data/discovery-ru
 import { formats, materials, questions } from "../src/data/topics.mjs";
 
 const upstream = "https://github.com/yanliang3612/MatSci-Radar";
-const upstreamRaw = "https://raw.githubusercontent.com/yanliang3612/MatSci-Radar/main/";
+const upstreamRaw = "https://raw.githubusercontent.com/yanliang3612/MatSci-Radar/";
 const fromSnapshot = async (name) => JSON.parse(await readFile(new URL("../src/data/" + name + ".json", import.meta.url), "utf8"));
 const [crossref, arxiv] = await Promise.all([fromSnapshot("crossref"), fromSnapshot("arxiv")]);
 const headingByFormat = new Set(formats.slice(1));
 const config = process.argv.slice(2);
 const useLocal = config[0] && config[0] !== "--remote";
+// Pin both upstream files to one revision. Cached branch URLs can serve different commits.
+const revision = useLocal ? null : await fetch("https://api.github.com/repos/yanliang3612/MatSci-Radar/git/ref/heads/main", {
+  signal: AbortSignal.timeout(20_000),
+}).then(async (response) => {
+  if (!response.ok) throw new Error("Could not resolve MatSci Radar main: HTTP " + response.status);
+  const sha = (await response.json()).object?.sha;
+  if (!/^[a-f0-9]{40}$/.test(sha ?? "")) throw new Error("MatSci Radar returned an invalid commit ID");
+  return sha;
+});
 async function fromRadar(path) {
   return useLocal
     ? readFile(path === "README.md" ? resolve(config[0]) : resolve(dirname(resolve(config[0])), path), "utf8")
-    : fetch(upstreamRaw + path, { signal: AbortSignal.timeout(20_000) }).then((response) => {
+    : fetch(upstreamRaw + revision + "/" + path, { signal: AbortSignal.timeout(20_000) }).then((response) => {
       if (!response.ok) throw new Error(`Upstream ${path} returned HTTP ${response.status}`);
       return response.text();
     });

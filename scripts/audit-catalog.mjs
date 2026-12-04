@@ -52,4 +52,6 @@ assert.deepEqual(paperLinks({ url: "https://arxiv.org/abs/2601.00001", links: [
 ] }).map(({ label }) => label), ["arXiv", "Data"]);
 assert.deepEqual(paperLinks(catalog.papers.find(({ id }) => id === "arxiv:2302.14231")).map(({ label }) => label),
   ["Paper", "arXiv", "Code", "Project Page"]);
+assert.equal(paperLinks(catalog.papers.find(({ id }) => id === "arxiv:2610.27572"))
+  .find(({ url }) => url.includes("23462699")).label, "Data");
 console.log("Catalog OK:", catalog.papers.length, "distinct works;", catalog.asOf, "cutoff;", Object.fromEntries(origins));
