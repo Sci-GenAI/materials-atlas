@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { editorial, showcase } from "../src/data/editorial.mjs";
 import { foundations } from "../src/data/foundations.mjs";
@@ -7,18 +7,22 @@ import { classifySearch, inferTypes, outOfScope } from "../src/data/discovery-ru
 import { formats, materials, questions } from "../src/data/topics.mjs";
 
 const upstream = "https://github.com/yanliang3612/MatSci-Radar";
-const upstreamRaw = "https://raw.githubusercontent.com/yanliang3612/MatSci-Radar/main/README.md";
+const upstreamRaw = "https://raw.githubusercontent.com/yanliang3612/MatSci-Radar/main/";
 const fromSnapshot = async (name) => JSON.parse(await readFile(new URL("../src/data/" + name + ".json", import.meta.url), "utf8"));
 const [crossref, arxiv] = await Promise.all([fromSnapshot("crossref"), fromSnapshot("arxiv")]);
 const headingByFormat = new Set(formats.slice(1));
 const config = process.argv.slice(2);
 const useLocal = config[0] && config[0] !== "--remote";
-const input = useLocal
-  ? await readFile(resolve(config[0]), "utf8")
-  : await fetch(upstreamRaw, { signal: AbortSignal.timeout(20_000) }).then(async (response) => {
-      if (!response.ok) throw new Error(`Upstream returned HTTP ${response.status}`);
+async function fromRadar(path) {
+  return useLocal
+    ? readFile(path === "README.md" ? resolve(config[0]) : resolve(dirname(resolve(config[0])), path), "utf8")
+    : fetch(upstreamRaw + path, { signal: AbortSignal.timeout(20_000) }).then((response) => {
+      if (!response.ok) throw new Error(`Upstream ${path} returned HTTP ${response.status}`);
       return response.text();
     });
+}
+const [input, linkMetadata] = await Promise.all([fromRadar("README.md"), fromRadar("catalog/verified-links.json")]);
+const { additions: verified, omit } = JSON.parse(linkMetadata);
 
 const upstreamAsOf = input.match(/^Last updated: (\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
 if (!upstreamAsOf || !Number.isFinite(Date.parse(upstreamAsOf))) throw new Error("Expected a dated upstream README");
@@ -142,6 +146,9 @@ for (const row of rows) {
       duplicate.types = [...new Set([...duplicate.types, ...row.types])];
     }
     duplicate.links = [...new Map([...duplicate.links, ...row.links].map((link) => [link.url, link])).values()];
+    if (row.url !== duplicate.url && !duplicate.links.some((link) => link.url === row.url)) {
+      duplicate.links.push({ label: "Other version", type: "Paper", url: row.url });
+    }
     duplicate.origins = [...new Set([...duplicate.origins, ...row.origins])];
     if (row.summary && !duplicate.summary) duplicate.summary = row.summary;
     if (row.materials) duplicate.materials = [...new Set([...(duplicate.materials ?? []), ...row.materials])];
@@ -156,6 +163,20 @@ for (const row of rows) {
   }
   byTitle.set(titleKey, duplicate ?? row);
   byKey.set(row.id, duplicate ?? row);
+}
+
+for (const [id, resources] of Object.entries(verified)) {
+  const paper = byKey.get(id) ?? byKey.get(id.replace(/^doi:/, "doi.org/"));
+  // Radar can have additions that this Atlas snapshot has not picked up yet.
+  if (!paper) continue;
+  for (const resource of resources) {
+    const url = safeUrl(resource.url);
+    if (!url || !resource.label || !resource.type) throw new Error("Invalid verified link for " + id);
+    paper.links = [...new Map([...paper.links, { ...resource, url: url.href }].map((link) => [link.url, link])).values()];
+  }
+}
+for (const paper of papers) {
+  paper.links = paper.links.filter((link) => !Object.hasOwn(omit, link.url));
 }
 
 const refById = new Map();

@@ -119,7 +119,7 @@ const siteRepository = "https://github.com/Sci-GenAI/materials-atlas";
             <h2 id="library-title">Follow the work.</h2>
             <p>Explore methods, surveys, datasets, benchmarks and toolkits across AI for materials.</p>
           </div>
-          <a class="button button-outline contribute-button" href={`${siteRepository}/pulls`}>Contribute on GitHub</a>
+          <a class="button button-outline contribute-button" href={`${catalog.upstream}/pulls`}>Contribute on GitHub</a>
         </div>
         <div class="library-controls">
           <label class="search-box">
@@ -154,7 +154,7 @@ const siteRepository = "https://github.com/Sci-GenAI/materials-atlas";
       <section id="methodology" class="shell methodology" aria-labelledby="methods-title">
         <div><p class="eyebrow"><span></span> DATA & COVERAGE</p><h2 id="methods-title">How to read the atlas.</h2></div>
         <div>
-          <p>The atlas combines <a href={catalog.upstream}>MatSci Radar</a>, editor-selected work including OpenReview papers, and screened arXiv and Crossref records. Each paper shows its sources. Records without a precise day do not enter 30- or 90-day counts.</p>
+          <p>The atlas combines <a href={catalog.upstream}>MatSci Radar</a>, editor-selected work including OpenReview papers, and screened arXiv and Crossref records. Use the catalog-source filter to browse by provenance. A card's Paper link is the published version; preprints are labeled by platform. Records without a precise day do not enter 30- or 90-day counts.</p>
           <p>Topic labels combine title-based matching with editorial tags. Works can appear in more than one cell, and those without a matching material or topic are still searchable. The map describes this collection; coverage varies by area and era.</p>
           <a href={`${siteRepository}#catalog-sources`}>View the catalog and selection methods</a>
         </div>

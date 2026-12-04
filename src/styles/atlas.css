@@ -142,10 +142,11 @@ h1, h2, h3, p, figure { margin: 0; }
 .paper-card h3 { font: 600 1.13rem/1.27 var(--display); overflow-wrap: anywhere; }
 .paper-card h3 a:hover { color: var(--copper); }
 .paper-card p { font-size: .82rem; color: var(--muted); }
-.paper-card-footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px 10px; padding-top: .17rem; color: var(--copper); font-size: .75rem; }
-.paper-card-footer a:hover { text-decoration: underline; }
-.paper-sources { display: flex; flex-wrap: wrap; gap: 5px; color: var(--muted); font: .69rem/1.4 var(--mono); }
-.paper-sources span { border: 1px solid var(--border); border-radius: 4px; padding: .12rem .32rem; }
+.paper-category { color: var(--muted); font-size: .78rem; }
+.paper-card-footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: .35rem; padding-top: .28rem; }
+.paper-card-footer a { display: inline-flex; align-items: center; min-height: 32px; border: 1px solid var(--border); border-radius: 6px; padding: .24rem .55rem; font-size: .79rem; font-weight: 700; color: var(--ink, var(--text)); }
+.paper-card-footer a[data-link-role="paper"], .paper-card-footer a[data-link-role="arxiv"] { border-color: #a8bad7; background: #edf3ff; color: #254376; }
+.paper-card-footer a:hover { border-color: #5d779e; text-decoration: underline; text-underline-offset: .15em; }
 .empty { grid-column: 1 / -1; padding: 24px; color: var(--muted); border: 1px dashed var(--border-bright); border-radius: 8px; }
 .library-pagination { text-align: center; margin-top: 19px; }
 .methodology { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 35px; padding-block: 42px; margin-top: clamp(63px, 8vw, 110px); border-top: 1px solid var(--border); }

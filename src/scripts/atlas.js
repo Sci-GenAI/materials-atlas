@@ -1,4 +1,5 @@
 import { mountSpecimen } from "./specimens.js";
+import { paperLinks } from "../data/paper-links.mjs";
 
 const $ = (id) => document.getElementById(id);
 const els = (selector) => [...document.querySelectorAll(selector)];
@@ -33,7 +34,6 @@ function buildAtlas(catalog) {
   const dateLabel = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const materialLabels = new Map(catalog.materials.map((item) => [item.id, item.label]));
   const topicLabels = new Map(catalog.questions.map((item) => [item.id, item.label]));
-  const originLabels = new Map(catalog.origins.map((item) => [item.id, item.label]));
   const dates = new Map(all.map((paper) => [paper.id, Date.parse(paper.date ?? "")]));
   const methods = [...new Set(all.filter((p) => p.types.includes("Algorithms")).flatMap((p) => p.categories))]
     .filter((category) => !catalog.formats.includes(category)).sort((a, b) => a.localeCompare(b));
@@ -160,15 +160,18 @@ function buildAtlas(catalog) {
     title.append(link(paper.title, paper.url));
     card.append(title);
     if (paper.summary) card.append(el("p", "", paper.summary));
-    const footer = el("div", "paper-card-footer");
     const categories = paper.categories.filter((cat) => !catalog.formats.includes(cat));
     const labels = [...new Set([...categories.slice(0, 1), ...paper.types.filter((type) => type !== "Algorithms" || !categories.length)])];
-    if (labels.length) footer.append(el("span", "", labels.join(" · ")));
-    for (const resource of paper.links.slice(0, 4)) footer.append(link(resource.type, resource.url));
+    if (labels.length) card.append(el("span", "paper-category", labels.join(" · ")));
+    const footer = el("div", "paper-card-footer");
+    footer.setAttribute("role", "group");
+    footer.setAttribute("aria-label", "Links for " + paper.title);
+    for (const resource of paperLinks(paper)) {
+      const action = link(resource.label, resource.url);
+      action.dataset.linkRole = resource.role;
+      footer.append(action);
+    }
     card.append(footer);
-    const sources = el("div", "paper-sources");
-    for (const origin of paper.origins) sources.append(el("span", "", originLabels.get(origin)));
-    card.append(sources);
     return card;
   }
 

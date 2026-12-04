@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { classifySearch, inferTypes, outOfScope } from "../src/data/discovery-rules.mjs";
+import { paperLinks } from "../src/data/paper-links.mjs";
 
 const catalog = JSON.parse(await readFile(new URL("../public/data/catalog.json", import.meta.url), "utf8"));
 const ids = new Set();
@@ -39,4 +40,13 @@ assert.deepEqual(inferTypes("A neural network for prediction on a small dataset"
 assert.deepEqual(inferTypes("A review of AI for materials"), ["Surveys"]);
 assert.deepEqual(classifySearch(["experiments"], "Active learning of interatomic potentials"), ["simulation"]);
 assert(outOfScope.test("Scientific Literature Information Extraction Using Text Mining Techniques for Human Health Risk Assessment"));
+assert.deepEqual(paperLinks({ url: "https://arxiv.org/pdf/2302.14231v2", links: [
+  { label: "Published version", type: "Paper", url: "https://doi.org/10.1038/s42256-023-00716-3" },
+  { label: "arXiv", url: "https://doi.org/10.48550/arXiv.2302.14231" },
+] }).map(({ label }) => label), ["Paper", "arXiv"]);
+assert.deepEqual(paperLinks({ url: "https://www.biorxiv.org/content/10.1101/test" }).map(({ label }) => label), ["bioRxiv"]);
+assert.deepEqual(paperLinks({ url: "https://doi.org/10.26434/chemrxiv.example" }).map(({ label }) => label), ["ChemRxiv"]);
+assert.deepEqual(paperLinks({ url: "https://www.researchsquare.com/article/rs-123/v1" }).map(({ label }) => label), ["Research Square"]);
+assert.deepEqual(paperLinks(catalog.papers.find(({ id }) => id === "arxiv:2302.14231")).map(({ label }) => label),
+  ["Paper", "arXiv", "Code", "Project Page"]);
 console.log("Catalog OK:", catalog.papers.length, "distinct works;", catalog.asOf, "cutoff;", Object.fromEntries(origins));
