@@ -162,7 +162,7 @@
       "name": "Crystal generation",
       "question": "How fast can we generate candidate crystals?",
       "scene": "crystal",
-      "color": "#e1a18c",
+      "color": "#935120",
       "caption": "Cubic perovskite · structural reference",
       "paperId": "arxiv:2609.26402"
     },
@@ -170,7 +170,7 @@
       "name": "Polymer design",
       "question": "Can a polymer generator follow the chemist’s constraints?",
       "scene": "polymer",
-      "color": "#aad9c3",
+      "color": "#286d5a",
       "caption": "Polymer backbone · illustrative geometry",
       "paperId": "chemrxiv:15008299"
     },
@@ -178,7 +178,7 @@
       "name": "Atomistic simulation",
       "question": "How far can a learned force field take us?",
       "scene": "evaluate",
-      "color": "#9dd7ca",
+      "color": "#28756a",
       "caption": "Atomic neighborhood · schematic, not a simulation result",
       "paperId": "arxiv:2401.00096"
     },
@@ -186,7 +186,7 @@
       "name": "Battery electrolytes",
       "question": "Which additives are worth testing next?",
       "scene": "electrolyte",
-      "color": "#a0cbe5",
+      "color": "#31668d",
       "caption": "Solvation shell · illustrative geometry",
       "paperId": "arxiv:2611.40689"
     },
@@ -194,7 +194,7 @@
       "name": "Research agents",
       "question": "Can an agent revisit its own scientific claims?",
       "scene": "agents",
-      "color": "#d9bb85",
+      "color": "#84631c",
       "caption": "Plan, compute, audit · workflow schematic",
       "paperId": "arxiv:2611.28324"
     },
@@ -202,7 +202,7 @@
       "name": "Evaluation",
       "question": "What counts as a good crystal prediction?",
       "scene": "evaluate",
-      "color": "#c3ace5",
+      "color": "#694992",
       "caption": "Geometry and physical plausibility · schematic",
       "paperId": "arxiv:2611.10380"
     }

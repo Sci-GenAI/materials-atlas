@@ -1,5 +1,5 @@
 const tau = Math.PI * 2;
-const colors = { Sr: "#e79c78", Ti: "#86d8d4", O: "#f2e4bd", C: "#9ed6bd", H: "#eff2db", Li: "#9fd8ed", N: "#9eadde", F: "#ceaddf" };
+const colors = { Sr: "#d58d52", Ti: "#388295", O: "#9086c5", C: "#4b9c84", H: "#b9c2a4", Li: "#4f9bbc", N: "#7185be", F: "#a274b8" };
 const atom = (x, y, z, kind, r) => ({ x, y, z, kind, r });
 
 function crystal() {
@@ -98,7 +98,7 @@ function paintWorkflow(ctx, width, height, accent, phase) {
     const [x, y, label] = pts[i], halfWidth = r * .47;
     ctx.beginPath();
     ctx.roundRect(x - halfWidth, y - 15, halfWidth * 2, 30, 4);
-    ctx.fillStyle = i === active ? "#433c2b" : "#1a2220"; ctx.fill();
+    ctx.fillStyle = i === active ? "#fff0c1" : "#fff"; ctx.fill();
     ctx.strokeStyle = rgba(accent, i === active ? .95 : .6); ctx.stroke();
     ctx.fillStyle = accent;
     ctx.font = "500 " + Math.max(8, Math.min(12, halfWidth * .35)) + "px monospace";
@@ -106,7 +106,7 @@ function paintWorkflow(ctx, width, height, accent, phase) {
   }
 }
 
-export function mountSpecimen(canvas, { scene = "crystal", accent = "#91b8ac", rotating = true, interactive = false } = {}) {
+export function mountSpecimen(canvas, { scene = "crystal", accent = "#557599", rotating = true, interactive = false } = {}) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { setScene() {}, setPlaying() {}, setActive() {} };
   let frame = 0, visible = true, active = true, last = 0, angleX = -.34, angleY = .52, running = rotating, phase = 0, point;
@@ -157,7 +157,7 @@ export function mountSpecimen(canvas, { scene = "crystal", accent = "#91b8ac", r
         light.addColorStop(0, "#fffae9");
         light.addColorStop(.30, c);
         light.addColorStop(.75, c);
-        light.addColorStop(1, "#263634");
+        light.addColorStop(1, "#495376");
         ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, tau);
         ctx.fillStyle = light; ctx.fill();
         ctx.strokeStyle = rgba(c, .48); ctx.lineWidth = .72; ctx.stroke();

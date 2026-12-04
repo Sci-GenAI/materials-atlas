@@ -47,10 +47,10 @@ export const editorial = {
 };
 
 export const showcase = [
-  { ref: "2609.26402", name: "Crystal generation", question: "How fast can we generate candidate crystals?", scene: "crystal", color: "#e1a18c", caption: "Cubic perovskite · structural reference" },
-  { ref: "15008299", name: "Polymer design", question: "Can a polymer generator follow the chemist’s constraints?", scene: "polymer", color: "#aad9c3", caption: "Polymer backbone · illustrative geometry" },
-  { ref: "2401.00096", name: "Atomistic simulation", question: "How far can a learned force field take us?", scene: "evaluate", color: "#9dd7ca", caption: "Atomic neighborhood · schematic, not a simulation result" },
-  { ref: "2611.40689", name: "Battery electrolytes", question: "Which additives are worth testing next?", scene: "electrolyte", color: "#a0cbe5", caption: "Solvation shell · illustrative geometry" },
-  { ref: "2611.28324", name: "Research agents", question: "Can an agent revisit its own scientific claims?", scene: "agents", color: "#d9bb85", caption: "Plan, compute, audit · workflow schematic" },
-  { ref: "2611.10380", name: "Evaluation", question: "What counts as a good crystal prediction?", scene: "evaluate", color: "#c3ace5", caption: "Geometry and physical plausibility · schematic" },
+  { ref: "2609.26402", name: "Crystal generation", question: "How fast can we generate candidate crystals?", scene: "crystal", color: "#935120", caption: "Cubic perovskite · structural reference" },
+  { ref: "15008299", name: "Polymer design", question: "Can a polymer generator follow the chemist’s constraints?", scene: "polymer", color: "#286d5a", caption: "Polymer backbone · illustrative geometry" },
+  { ref: "2401.00096", name: "Atomistic simulation", question: "How far can a learned force field take us?", scene: "evaluate", color: "#28756a", caption: "Atomic neighborhood · schematic, not a simulation result" },
+  { ref: "2611.40689", name: "Battery electrolytes", question: "Which additives are worth testing next?", scene: "electrolyte", color: "#31668d", caption: "Solvation shell · illustrative geometry" },
+  { ref: "2611.28324", name: "Research agents", question: "Can an agent revisit its own scientific claims?", scene: "agents", color: "#84631c", caption: "Plan, compute, audit · workflow schematic" },
+  { ref: "2611.10380", name: "Evaluation", question: "What counts as a good crystal prediction?", scene: "evaluate", color: "#694992", caption: "Geometry and physical plausibility · schematic" },
 ];

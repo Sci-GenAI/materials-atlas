@@ -62,7 +62,7 @@ function buildAtlas(catalog) {
   const periods = els("[data-window]");
   const matrixRows = [];
   const signalRows = new Map();
-  const shades = ["#1a2322", "#283d3b", "#365552", "#4c7468", "#6c9d8b", "#a4d1bd"];
+  const shades = ["#f5f7fb", "#eef7f6", "#e1f2ee", "#bce2d9", "#8bc7ba", "#28695d"];
   for (const family of catalog.materials) {
     const row = el("tr");
     const label = el("th", "", family.short);
@@ -101,7 +101,7 @@ function buildAtlas(catalog) {
       const value = papers.filter((p) => p.materials.includes(family.id) && p.questions.includes(topic.id)).length;
       const swatch = value === 0 ? 0 : Math.min(5, Math.ceil(Math.sqrt(value / max) * 5));
       node.style.setProperty("--heat", shades[swatch]);
-      node.style.setProperty("--ink", swatch >= 4 ? "#111c17" : "#f3efe5");
+      node.style.setProperty("--ink", swatch === 5 ? "#fff" : "#19243b");
       node.classList.toggle("is-zero", value === 0);
       node.textContent = number.format(value);
       node.setAttribute("aria-label", family.label + " · " + topic.label + ": " + value + (value === 1 ? " work" : " works"));
